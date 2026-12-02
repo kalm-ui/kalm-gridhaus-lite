@@ -1,0 +1,117 @@
+---
+import TypePlayground from "../components/TypePlayground.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { withBase } from "../utils/paths";
+import {
+  GLOBAL_OFFICES,
+  SITE,
+  TYPEFACES,
+} from "../data/site";
+import { ArrowRight } from "lucide-astro";
+---
+
+<BaseLayout currentPath="/">
+  <!-- Section 1: Optically Balanced Typographic Hero -->
+  <TypePlayground />
+
+  <!-- Section 2: Retail Typeface Specimen Ledger -->
+  <section class="border-b border-[var(--border)] py-20 sm:py-24">
+    <div class="swiss-container">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-10">
+        <div>
+          <p class="text-xs font-medium uppercase tracking-[0.14em] text-[var(--accent-ink)]">
+            Retail Library · {SITE.catalogVersion}
+          </p>
+          <h2 class="mt-2 font-display text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-[var(--fg)]">
+            Typeface Index
+          </h2>
+        </div>
+        <a
+          href={withBase("/typefaces")}
+          class="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--fg)] hover:text-[var(--accent-ink)] transition-colors"
+        >
+          <span>Full Catalog</span>
+          <ArrowRight class="h-4 w-4 shrink-0" aria-hidden="true" />
+        </a>
+      </div>
+
+      <div class="divide-y divide-[var(--border)] border-y border-[var(--border)]">
+        {TYPEFACES.map((tf) => (
+          <a
+            href={withBase("/typefaces")}
+            class="group py-8 sm:py-10 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-baseline transition-colors"
+          >
+            <div class="lg:col-span-3 min-w-0">
+              <p class="text-sm font-medium text-[var(--fg)] group-hover:text-[var(--accent-ink)] transition-colors">
+                {tf.name}
+              </p>
+              <p class="mt-1 text-xs text-[var(--fg-muted)] tabular-nums">
+                {tf.classification} · {tf.stylesCount} styles
+              </p>
+            </div>
+
+            <p
+              class="lg:col-span-7 min-w-0 text-2xl sm:text-4xl leading-[1.08] tracking-[-0.03em] text-[var(--fg)] group-hover:text-[var(--accent-ink)] transition-colors break-words"
+              style={`font-family: ${tf.familyStack}; font-weight: ${tf.weights[tf.weights.length - 1]};`}
+            >
+              {tf.sample}
+            </p>
+
+            <div class="lg:col-span-2 lg:text-right text-sm font-medium text-[var(--fg-muted)] tabular-nums">
+              CHF {tf.priceFamily}
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Perpetual Practice & Advisory Desks -->
+  <section class="py-20 sm:py-24">
+    <div class="swiss-container grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+      <div class="lg:col-span-5 min-w-0">
+        <p class="text-xs font-medium uppercase tracking-[0.14em] text-[var(--accent-ink)]">
+          Perpetual Standard
+        </p>
+        <h2 class="mt-2 font-display text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-[var(--fg)]">
+          Built for multi-decade brand continuity.
+        </h2>
+        <p class="mt-4 text-base leading-relaxed text-[var(--fg-muted)]">
+          Every family ships on a 1000 UPM grid with manual TrueType hinting and one-time perpetual licensing—no annual rentals, no telemetry beacons.
+        </p>
+        <div class="mt-8 flex flex-wrap items-center gap-5">
+          <a href={withBase("/licensing")} class="swiss-btn">
+            <span>License Estimator</span>
+            <ArrowRight class="h-4 w-4 shrink-0" aria-hidden="true" />
+          </a>
+          <a
+            href={withBase("/about")}
+            class="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--fg)] hover:text-[var(--accent-ink)] transition-colors"
+          >
+            <span>Basel Practice</span>
+            <ArrowRight class="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 min-w-0 divide-y divide-[var(--border)] border-y border-[var(--border)]">
+        {GLOBAL_OFFICES.map((office) => (
+          <div class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline">
+            <p class="sm:col-span-3 font-display text-lg font-semibold text-[var(--fg)]">
+              {office.city}
+            </p>
+            <p class="sm:col-span-5 text-sm text-[var(--fg-muted)]">
+              {office.role}
+            </p>
+            <a
+              href={`mailto:${office.email}`}
+              class="sm:col-span-4 sm:text-right text-sm text-[var(--fg)] hover:text-[var(--accent-ink)] transition-colors truncate"
+            >
+              {office.email}
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

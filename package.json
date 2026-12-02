@@ -1,0 +1,27 @@
+{
+  "name": "kalm-gridhaus-lite",
+  "type": "module",
+  "version": "1.0.0",
+  "private": false,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.6",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^5.18.2",
+    "lucide-astro": "^0.556.0",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.6",
+    "typescript": "^5.8.3"
+  },
+  "overrides": {
+    "sharp": "file:./vendor/noop-sharp"
+  },
+  "license": "MIT",
+  "description": "Kalm Gridhaus Lite — Swiss Typography Astro 5 Starter (MIT)"
+}

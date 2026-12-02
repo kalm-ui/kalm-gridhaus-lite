@@ -1,0 +1,186 @@
+@import "tailwindcss";
+@import "./craft-upgrade.css";
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #fafafa;
+  --surface-2: #f4f4f5;
+  --fg: #09090b;
+  --fg-muted: #52525b;
+  --border: #e4e4e7;
+  --border-strong: #18181b;
+  --accent: #dc2626;
+  --accent-hover: #b91c1c;
+  --accent-ink: #b91c1c;
+  --accent-fg: #ffffff;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #09090b;
+  --surface: #111113;
+  --surface-2: #18181b;
+  --fg: #fafafa;
+  --fg-muted: #a1a1aa;
+  --border: #27272a;
+  --border-strong: #fafafa;
+  --accent: #dc2626;
+  --accent-hover: #b91c1c;
+  --accent-ink: #f87171;
+  --accent-fg: #ffffff;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    overflow-x: clip;
+    min-height: 100vh;
+    transition: background-color 160ms ease, color 160ms ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: "Syne", "Inter", ui-sans-serif, system-ui, sans-serif;
+    text-wrap: balance;
+  }
+
+  pre code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--accent-fg);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Uniform max-w-6xl luxury editorial rail */
+.swiss-container {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 3vw, 2rem);
+}
+
+.swiss-rule {
+  border-color: var(--border);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sharp Swiss Minimalist Buttons */
+.swiss-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  border-radius: 0;
+  border: 1px solid var(--fg);
+  background-color: var(--fg);
+  color: var(--bg);
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.swiss-btn:hover {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-fg);
+}
+
+.swiss-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  border-radius: 0;
+  border: 1px solid var(--border);
+  background-color: transparent;
+  color: var(--fg);
+  transition: border-color 160ms ease, color 160ms ease;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.swiss-btn-ghost:hover {
+  border-color: var(--fg);
+}
+
+/* Clean underline field styling */
+.swiss-input {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  background-color: transparent;
+  padding: 0.625rem 0;
+  font-size: 0.9375rem;
+  color: var(--fg);
+  border-radius: 0;
+  transition: border-color 160ms ease;
+}
+
+.swiss-input::placeholder {
+  color: var(--fg-muted);
+  opacity: 0.65;
+}
+
+.swiss-input:focus {
+  outline: none;
+  border-bottom-color: var(--fg);
+}
+
+.swiss-input option {
+  background-color: var(--bg);
+  color: var(--fg);
+}
+
+/* Theme toggle icon visibility */
+[data-theme="light"] .theme-icon-sun {
+  display: none;
+}
+
+[data-theme="dark"] .theme-icon-moon {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

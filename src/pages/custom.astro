@@ -1,0 +1,166 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { COMMISSION_PHASES, SITE } from "../data/site";
+import { ArrowRight } from "lucide-astro";
+---
+
+<BaseLayout title={`Custom Commissions — ${SITE.name}`} currentPath="/custom">
+  <section class="swiss-container py-16 sm:py-24">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end pb-12 border-b border-[var(--border)]">
+      <div class="lg:col-span-8 min-w-0">
+        <p class="text-xs font-medium uppercase tracking-[0.14em] text-[var(--accent-ink)]">
+          Bespoke Engineering
+        </p>
+        <h1 class="mt-3 font-display text-4xl sm:text-6xl font-bold tracking-[-0.04em] leading-[0.96] text-[var(--fg)]">
+          Custom Commissions
+        </h1>
+      </div>
+      <p class="lg:col-span-4 text-sm sm:text-base text-[var(--fg-muted)] leading-relaxed">
+        Proprietary corporate typefaces, retail modifications, and multi-script extensions built in Basel.
+      </p>
+    </div>
+
+    <!-- Airy 4-Phase Hairline Ledger -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 py-14 border-b border-[var(--border)]">
+      {COMMISSION_PHASES.map((phase) => (
+        <div class="min-w-0">
+          <div class="flex items-center justify-between text-xs text-[var(--fg-muted)] tabular-nums">
+            <span class="font-medium text-[var(--accent-ink)]">{phase.step}</span>
+            <span>{phase.duration}</span>
+          </div>
+          <h2 class="mt-4 font-display text-xl font-semibold tracking-[-0.02em] text-[var(--fg)]">
+            {phase.title}
+          </h2>
+          <p class="mt-2 text-sm text-[var(--fg-muted)] leading-relaxed">
+            {phase.detail}
+          </p>
+        </div>
+      ))}
+    </div>
+
+    <!-- Editorial Commission Brief Form -->
+    <div class="pt-14 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+      <div class="lg:col-span-5 min-w-0">
+        <p class="text-xs font-medium uppercase tracking-[0.14em] text-[var(--accent-ink)]">
+          Direct Desk
+        </p>
+        <h2 class="mt-2 font-display text-3xl font-semibold tracking-[-0.03em] text-[var(--fg)]">
+          Submit a Project Brief
+        </h2>
+        <p class="mt-3 text-sm sm:text-base text-[var(--fg-muted)] leading-relaxed">
+          We accept four bespoke commissions annually. Share your scope for a fixed-fee schedule within 48 hours.
+        </p>
+
+        <dl class="mt-10 divide-y divide-[var(--border)] border-y border-[var(--border)] text-sm">
+          <div class="py-3.5 flex justify-between gap-4">
+            <dt class="text-[var(--fg-muted)]">Modification</dt>
+            <dd class="text-[var(--fg)] tabular-nums">From CHF 6,500 · 3 weeks</dd>
+          </div>
+          <div class="py-3.5 flex justify-between gap-4">
+            <dt class="text-[var(--fg-muted)]">Bespoke Family</dt>
+            <dd class="text-[var(--fg)] tabular-nums">From CHF 28,000 · 12 weeks</dd>
+          </div>
+          <div class="py-3.5 flex justify-between gap-4">
+            <dt class="text-[var(--fg-muted)]">Direct Email</dt>
+            <dd class="text-[var(--fg)]">{SITE.email}</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="lg:col-span-7 min-w-0">
+        <form id="commission-form" class="space-y-8">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+            <div>
+              <label for="brief-name" class="block text-xs font-medium uppercase tracking-[0.1em] text-[var(--fg-muted)] mb-1">
+                Contact Name
+              </label>
+              <input
+                id="brief-name"
+                type="text"
+                required
+                placeholder="Elena Meier"
+                class="swiss-input"
+              />
+            </div>
+            <div>
+              <label for="brief-org" class="block text-xs font-medium uppercase tracking-[0.1em] text-[var(--fg-muted)] mb-1">
+                Organization
+              </label>
+              <input
+                id="brief-org"
+                type="text"
+                required
+                placeholder="Kunsthalle Studio"
+                class="swiss-input"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+            <div>
+              <label for="brief-scope" class="block text-xs font-medium uppercase tracking-[0.1em] text-[var(--fg-muted)] mb-1">
+                Commission Scope
+              </label>
+              <select id="brief-scope" class="swiss-input cursor-pointer">
+                <option value="Retail Modification">Retail Modification</option>
+                <option value="Bespoke Display Cut">Bespoke Display Cut</option>
+                <option value="Full Corporate Family">Full Corporate Family</option>
+                <option value="Variable Axis Extension">Variable Axis Extension</option>
+              </select>
+            </div>
+            <div>
+              <label for="brief-email" class="block text-xs font-medium uppercase tracking-[0.1em] text-[var(--fg-muted)] mb-1">
+                Work Email
+              </label>
+              <input
+                id="brief-email"
+                type="email"
+                required
+                placeholder="name@studio.ch"
+                class="swiss-input"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="brief-notes" class="block text-xs font-medium uppercase tracking-[0.1em] text-[var(--fg-muted)] mb-1">
+              Project Notes
+            </label>
+            <textarea
+              id="brief-notes"
+              rows="3"
+              required
+              placeholder="Target launch date, required scripts, and primary application surfaces."
+              class="swiss-input resize-none"
+            ></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+            <button type="submit" class="swiss-btn">
+              <span>Preview Brief</span>
+              <ArrowRight class="h-4 w-4 shrink-0" aria-hidden="true" />
+            </button>
+            <p id="brief-status" role="status" class="text-sm text-[var(--accent-ink)]"></p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const form = document.getElementById("commission-form") as HTMLFormElement | null;
+    const statusEl = document.getElementById("brief-status") as HTMLParagraphElement | null;
+    const scopeEl = document.getElementById("brief-scope") as HTMLSelectElement | null;
+
+    if (form) {
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const scope = scopeEl ? scopeEl.value : "Commission";
+        if (statusEl) {
+          statusEl.textContent = `Commission preview (${scope}). No brief was sent.`;
+        }
+        form.reset();
+      });
+    }
+  </script>
+</BaseLayout>

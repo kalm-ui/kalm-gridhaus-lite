@@ -1,0 +1,59 @@
+---
+import { TYPEFACES } from '../data/site';
+import { withBase } from '../utils/paths';
+
+const specimenStyles: Record<string, { family?: string; weight: number; tracking: string }> = {
+  "gridhaus-grotesk": { weight: 700, tracking: "-.04em" },
+  "rhine-sans": { weight: 600, tracking: "-.035em" },
+  "raster-mono": { family: "'JetBrains Mono', monospace", weight: 400, tracking: "-.01em" },
+  "kanton-display": { weight: 500, tracking: ".015em" },
+};
+const monoUrl = withBase('/fonts/jetbrains-mono-latin-400-normal.woff2');
+const fontFace = "@font-face { font-family: 'JetBrains Mono'; src: url('" + monoUrl + "') format('woff2'); font-weight: 400; font-display: swap; }";
+---
+<section class="type-playground" aria-labelledby="type-heading">
+  <div class="type-heading-row"><h1 id="type-heading">Type that<br /><em>speaks.</em></h1><div><p>Independent letterforms.<br />A voice of your own.</p><a href={withBase('/typefaces')}>Explore the foundry <span aria-hidden="true">↗</span></a></div></div>
+  <div class="type-paper" id="type-paper"><p id="type-preview" style={'font-family:'+TYPEFACES[0].familyStack}>Aa Bb Cc</p><div class="type-paper-foot"><span id="type-preview-description">Preview using bundled demo fonts.</span><span id="type-size-output">100%</span></div></div>
+  <form class="type-controls">
+    <label class="type-text">Your words<input id="type-input" type="text" value="Aa Bb Cc" maxlength="32" autocomplete="off" spellcheck="false" /></label>
+    <label>Typeface<select id="type-family" aria-describedby="type-preview-description">
+      {TYPEFACES.map((typeface) => {
+        const preset = specimenStyles[typeface.id];
+        return <option value={typeface.id} data-font={preset?.family ?? typeface.familyStack}
+          data-weight={preset?.weight ?? 600} data-tracking={preset?.tracking ?? "-.04em"}>{typeface.name}</option>;
+      })}
+    </select></label>
+    <label>Scale<input id="type-scale" type="range" min="55" max="120" value="100" /></label>
+    <button type="button" id="type-reset">Reset</button>
+  </form>
+</section>
+<script>
+  const preview = document.querySelector<HTMLElement>('#type-preview');
+  const text = document.querySelector<HTMLInputElement>('#type-input');
+  const family = document.querySelector<HTMLSelectElement>('#type-family');
+  const scale = document.querySelector<HTMLInputElement>('#type-scale');
+  const output = document.getElementById('type-size-output');
+  const update = () => {
+    if (!preview || !text || !family || !scale) return;
+    const preset = family.selectedOptions[0].dataset;
+    preview.textContent = text.value || 'Aa Bb Cc';
+    preview.style.fontFamily = preset.font ?? '';
+    preview.style.fontWeight = preset.weight ?? '';
+    preview.style.letterSpacing = preset.tracking ?? '';
+    preview.style.setProperty('--type-scale', String(Number(scale.value) / 100));
+    if (output) output.textContent = scale.value + '%';
+  };
+  text?.form?.addEventListener('submit', (event) => event.preventDefault());
+  update();
+  [text, family, scale].forEach(el => el?.addEventListener('input', update));
+  document.querySelector('#type-reset')?.addEventListener('click', () => { if (text && family && scale) { text.value = 'Aa Bb Cc'; family.selectedIndex = 0; scale.value = '100'; update(); } });
+</script>
+<style is:inline set:html={fontFace} />
+<style>
+@layer components {
+  .type-playground{max-width:1440px;margin:auto;padding:38px 4vw 56px;color:var(--fg)}
+  .type-heading-row{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:32px}.type-heading-row h1{font-size:clamp(3.7rem,7.5vw,6rem);line-height:.93;letter-spacing:-.04em;font-weight:650;margin:0}.type-heading-row h1 em{color:var(--accent);font-style:normal}.type-heading-row p{font-size:18px;line-height:1.5;margin:0 0 20px}.type-heading-row a{text-decoration:underline;text-underline-offset:6px;font-size:14px}
+  .type-paper{background:var(--accent);color:var(--accent-fg);padding:28px 32px 20px;overflow:hidden;min-height:270px;display:flex;flex-direction:column;justify-content:space-between}.type-paper>p{font-size:calc(clamp(5rem,15vw,14rem)*var(--type-scale,1));font-weight:650;line-height:1.1;letter-spacing:-.04em;overflow-wrap:anywhere;min-height:1.1em;margin:0}.type-paper-foot{display:flex;justify-content:space-between;gap:15px;font-size:12px;margin-top:24px}.type-controls{display:grid;grid-template-columns:2fr 1.3fr 1fr auto;gap:28px;align-items:end;padding-top:24px}.type-controls label{display:grid;gap:8px;font-size:12px}.type-controls input[type=text],.type-controls select{width:100%;min-width:0;border:0;border-bottom:1px solid var(--border-strong);border-radius:0;padding:8px 0;background:var(--bg);color:var(--fg);font-size:16px;min-height:44px}.type-controls input[type=range]{height:44px;accent-color:var(--accent)}.type-controls button{min-height:44px;text-decoration:underline;text-underline-offset:4px;font-size:13px;cursor:pointer}
+  @media(max-width:650px){.type-playground{padding:28px 20px 36px}.type-heading-row{align-items:start;flex-direction:column}.type-heading-row h1{font-size:4.4rem}.type-heading-row p{font-size:16px}.type-paper{padding:22px 18px 16px;min-height:190px}.type-paper>p{font-size:calc(20vw*var(--type-scale,1))}.type-paper-foot{font-size:11px}.type-controls{grid-template-columns:1fr 1fr;gap:18px}.type-text{grid-column:1/-1}}
+}
+</style>

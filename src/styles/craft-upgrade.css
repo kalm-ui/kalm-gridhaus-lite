@@ -1,0 +1,27 @@
+/* Kalm UI Phase 3 Craft & Anti-Clone Upgrade (Kyoto Washi) */
+html, body {
+  overflow-x: clip !important;
+  max-width: 100%;
+}
+:root {
+  --cr-bg: #f7f4ee;
+  --cr-surface: #ede8dd;
+  --cr-ink: #1b1a17;
+  --cr-muted: #59554c;
+  --cr-accent: #8c2d19;
+  --cr-accent2: #2d4f3e;
+  --cr-border: rgba(18,18,20,0.14);
+  --bg: #f7f4ee;
+  --surface: #ede8dd;
+  --ink: #1b1a17;
+  --text: #1b1a17;
+  --muted: #59554c;
+  --accent: #8c2d19;
+}
+[data-velocity-skew], .velocity-skew { transform: none !important; }
+h1, .hero-h1, .display-title {
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+}
+

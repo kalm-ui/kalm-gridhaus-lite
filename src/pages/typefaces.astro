@@ -1,0 +1,132 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { withBase } from "../utils/paths";
+import { SITE, TYPEFACES } from "../data/site";
+import { ArrowRight } from "lucide-astro";
+
+const classifications = ["All", "Grotesque", "Neo-Sans", "Mono"] as const;
+---
+
+<BaseLayout title={`Typefaces — ${SITE.name}`} currentPath="/typefaces">
+  <section class="swiss-container py-16 sm:py-24">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end pb-12 border-b border-[var(--border)]">
+      <div class="lg:col-span-8 min-w-0">
+        <p class="text-xs font-medium uppercase tracking-[0.14em] text-[var(--accent-ink)]">
+          Retail Catalog
+        </p>
+        <h1 class="mt-3 font-display text-4xl sm:text-6xl font-bold tracking-[-0.04em] leading-[0.96] text-[var(--fg)]">
+          Typeface Index
+        </h1>
+      </div>
+      <p class="lg:col-span-4 text-sm sm:text-base text-[var(--fg-muted)] leading-relaxed">
+        Static OTF, self-hosted WOFF2, and Latin Extended-A diacritics mastered on a 1000 UPM grid.
+      </p>
+    </div>
+
+    <!-- Borderless Classification Filters -->
+    <div class="flex flex-wrap items-center justify-between gap-4 py-6 border-b border-[var(--border)]">
+      <div class="flex flex-wrap items-center gap-6" role="group" aria-label="Filter by classification">
+        {classifications.map((cls, idx) => (
+          <button
+            type="button"
+            data-filter={cls}
+            aria-pressed={idx === 0 ? "true" : "false"}
+            class={`catalog-filter pb-1 text-sm transition-colors cursor-pointer border-b-2 ${
+              idx === 0
+                ? "font-medium text-[var(--fg)] border-[var(--accent)]"
+                : "text-[var(--fg-muted)] border-transparent hover:text-[var(--fg)]"
+            }`}
+          >
+            {cls}
+          </button>
+        ))}
+      </div>
+      <span id="catalog-count" class="text-sm text-[var(--fg-muted)] tabular-nums">
+        {TYPEFACES.length} families
+      </span>
+    </div>
+
+    <!-- Hairline Specimen Ledger -->
+    <div id="catalog-list" class="divide-y divide-[var(--border)] border-b border-[var(--border)]">
+      {TYPEFACES.map((tf) => (
+        <article data-class={tf.classification} class="catalog-item py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <div class="lg:col-span-4 min-w-0 flex flex-col justify-between gap-6">
+            <div>
+              <p class="text-xs text-[var(--fg-muted)] tabular-nums">
+                <span class="font-medium text-[var(--accent-ink)]">{tf.code}</span>
+                <span class="mx-2">·</span>
+                <span>{tf.classification}</span>
+                <span class="mx-2">·</span>
+                <span>{tf.year}</span>
+              </p>
+              <h2 class="mt-2 font-display text-3xl font-semibold tracking-[-0.03em] text-[var(--fg)]">
+                {tf.name}
+              </h2>
+              <p class="mt-3 text-sm text-[var(--fg-muted)] leading-relaxed">
+                {tf.summary}
+              </p>
+            </div>
+
+            <div class="flex flex-wrap gap-x-5 gap-y-1.5 text-xs text-[var(--fg-muted)] tabular-nums">
+              <span>{tf.stylesCount} Styles</span>
+              <span>{tf.glyphs} Glyphs</span>
+              <span>Single CHF {tf.priceSingle}</span>
+              <span class="font-medium text-[var(--fg)]">Family CHF {tf.priceFamily}</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-8 min-w-0 flex flex-col justify-between gap-8">
+            <p
+              class="text-3xl sm:text-4xl md:text-5xl leading-[1.06] tracking-[-0.03em] text-[var(--fg)] break-words"
+              style={`font-family: ${tf.familyStack}; font-weight: ${tf.weights[tf.weights.length - 1]};`}
+            >
+              {tf.sample}
+            </p>
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-5 border-t border-[var(--border)]">
+              <p class="text-xs text-[var(--fg-muted)]">
+                {tf.features.join(" · ")}
+              </p>
+              <a
+                href={withBase("/licensing")}
+                class="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--fg)] hover:text-[var(--accent-ink)] transition-colors"
+              >
+                <span>License Family</span>
+                <ArrowRight class="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <script>
+    const filterButtons = Array.from(document.querySelectorAll<HTMLButtonElement>(".catalog-filter"));
+    const items = Array.from(document.querySelectorAll<HTMLElement>(".catalog-item"));
+    const countEl = document.getElementById("catalog-count") as HTMLSpanElement | null;
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const selected = btn.dataset.filter ?? "All";
+        filterButtons.forEach((b) => {
+          const active = b === btn;
+          b.setAttribute("aria-pressed", active ? "true" : "false");
+          b.className = active
+            ? "catalog-filter pb-1 text-sm transition-colors cursor-pointer border-b-2 font-medium text-[var(--fg)] border-[var(--accent)]"
+            : "catalog-filter pb-1 text-sm transition-colors cursor-pointer border-b-2 text-[var(--fg-muted)] border-transparent hover:text-[var(--fg)]";
+        });
+
+        let visible = 0;
+        items.forEach((item) => {
+          const match = selected === "All" || item.dataset.class === selected;
+          item.style.display = match ? "" : "none";
+          if (match) visible += 1;
+        });
+
+        if (countEl) {
+          countEl.textContent = `${visible} ${visible === 1 ? "family" : "families"}`;
+        }
+      });
+    });
+  </script>
+</BaseLayout>
