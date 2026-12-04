@@ -1,4 +1,4 @@
-# Kalm Gridhaus Lite — Swiss Typography Astro 5 Starter (MIT)
+﻿# Kalm Gridhaus Lite — Swiss Typography Astro 5 Starter (MIT)
 
 Swiss editorial typography & interactive specimen showcase built with **Astro 5**, **Tailwind CSS v4**, and **TypeScript**. Licensed under **MIT**.
 
@@ -23,7 +23,7 @@ Swiss editorial typography & interactive specimen showcase built with **Astro 5*
 | :--- | :---: | :---: | :---: | :---: |
 | License & Renewal | MIT (Free forever) | One-time · Zero renewal | One-time 30-day · Zero renewal | One-time 30-day · Zero renewal |
 | Included Templates | Swiss typography homepage + specimen tester (MIT) | Any 1 of 700 kits | Up to 18 kits / 30 days (8/wk) | Up to 68 kits / 30 days (18/wk) |
-| Interactive 3D / WebGL Engines | Included in Optics Lite only | Included if 3D kit selected | Full access to 399 3D & 32 Video kits | Full access to 399 3D & 32 Video kits |
+| Interactive 3D / WebGL Engines | Included in our 2 free 3D starters | Included if 3D kit selected | Full access to 399 3D & 32 Video kits | Full access to 399 3D & 32 Video kits |
 | 10 Industries × 700 Kits | 1 starter | Pick any 1 kit | Browse all 700 kits | Browse all 700 kits |
 | 100% Self-Authored Assets & Self-Hosted SIL OFL Fonts | Yes | Yes | Yes | Yes |
 | Perpetual Commercial & Client Deployment Rights | Yes (MIT) | Yes (Perpetual) | Yes (Perpetual for downloaded kits) | Yes (Perpetual for downloaded kits) |
@@ -55,3 +55,12 @@ Deploy the compiled `dist/` folder to **Cloudflare Pages**, **Vercel**, or **Net
 - Local visual media assets are 100% self-authored with zero external stock photo dependencies (see `licenses/ASSETS-ORIGIN.txt`).
 
 <!-- Recommended GitHub Topics: astro, astro-template, swiss-design, typography, tailwindcss, editorial-design, mit-license -->
+
+---
+
+## More Free MIT Starters by Kalm UI
+
+- **[Valkyr 3D Tourbillon Gear Watch](https://github.com/kalm-ui/kalm-optics-lite)** — Scroll-driven 3D Tourbillon Watch Movement (Three.js + Astro 5)
+- **[Arclight 3D Architectural Lamp](https://github.com/kalm-ui/kalm-launchdir-lite)** — Interactive Orbit & Kelvin Lighting 3D Lamp (Three.js + Astro 5)
+- **[Gridhaus Swiss Editorial](https://github.com/kalm-ui/kalm-gridhaus-lite)** — Swiss Editorial Typography & Live Specimen Tester (Astro 5)
+
